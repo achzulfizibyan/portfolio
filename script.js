@@ -1,310 +1,120 @@
-/**
- * Portfolio Website — Main Script
- * Handles: Preloader, Navbar, Scroll Animations, Counter, Filters, Forms, Cursor
- */
+(() => {
+  const K = window.KONTEN || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const isi = (url) => (url && url !== '#' ? url : '');
+  const tautan = (url, teks, label) =>
+    isi(url) ? `<a class="link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${esc(teks)}</a>` : '';
 
-document.addEventListener('DOMContentLoaded', () => {
-  // ============================================
-  // PRELOADER
-  // ============================================
-  const preloader = document.getElementById('preloader');
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      preloader.classList.add('hidden');
-      // Start hero animations after preloader hides
-      animateHeroStats();
-    }, 600);
-  });
-
-  // Fallback: hide preloader after 3s even if load event is delayed
-  setTimeout(() => {
-    if (!preloader.classList.contains('hidden')) {
-      preloader.classList.add('hidden');
-      animateHeroStats();
-    }
-  }, 3000);
-
-  // ============================================
-  // NAVBAR — Scroll & Active State
-  // ============================================
-  const navbar = document.getElementById('navbar');
-  const navLinks = document.querySelectorAll('.nav-link[data-section]');
-  const sections = document.querySelectorAll('section[id]');
-
-  function updateNavbar() {
-    const scrollY = window.scrollY;
-
-    // Glassmorphism on scroll
-    if (scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-
-    // Active nav link based on scroll position
-    let currentSection = '';
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 120;
-      const sectionHeight = section.offsetHeight;
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        currentSection = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach((link) => {
-      link.classList.remove('active');
-      if (link.getAttribute('data-section') === currentSection) {
-        link.classList.add('active');
-      }
-    });
+  /* Profil dan keahlian: HTML berisi versi bawaan, data dari dashboard menggantikannya */
+  if (K.profil?.kalimat) $('kalimat').textContent = K.profil.kalimat;
+  if (K.profil?.foto && $('foto').getAttribute('src') !== K.profil.foto) $('foto').src = K.profil.foto;
+  if (K.keahlian) {
+    $('keahlian').hidden = !K.keahlian.length;
+    $('skills').innerHTML = K.keahlian.map((k) => `<div>
+      <dt>${esc(k.judul)}${k.keterangan ? ` <span>${esc(k.keterangan)}</span>` : ''}</dt>
+      <dd><p>${esc(k.deskripsi)}</p>${k.alat ? `<p class="tools">${esc(k.alat)}</p>` : ''}</dd></div>`).join('');
   }
 
-  window.addEventListener('scroll', updateNavbar, { passive: true });
-  updateNavbar();
+  /* Proyek */
+  $('proyek').hidden = !(K.proyek || []).length;
+  $('works').innerHTML = (K.proyek || []).map((p, i) => {
+    const aksi = tautan(p.demo, 'Buka website', `Buka website ${p.judul}`) + tautan(p.video, 'Tonton video', `Tonton video ${p.judul}`) + tautan(p.github, 'Lihat kode', `Lihat kode ${p.judul}`);
+    return `<article class="work">
+      ${p.gambar ? `<img src="${esc(p.gambar)}" alt="Tampilan ${esc(p.judul)}" width="1376" height="768" ${i ? 'loading="lazy"' : ''}>` : ''}
+      <div class="work-text">
+        <div><h3>${esc(p.judul)}</h3><p class="kind">${esc(p.jenis)}</p></div>
+        <div><p class="desc">${esc(p.deskripsi)}</p><p class="tools">${esc((p.teknologi || []).join(', '))}</p>
+        ${aksi ? `<div class="actions">${aksi}</div>` : ''}</div>
+      </div></article>`;
+  }).join('');
 
-  // ============================================
-  // MOBILE MENU
-  // ============================================
-  const navToggle = document.getElementById('navToggle');
-  const navMenu = document.getElementById('navMenu');
+  /* Desain siap pakai: products.json saat online, products.js saat dibuka langsung dari folder */
+  const tampilkanProduk = (daftar) => {
+    $('toko').hidden = !daftar.length;
+    document.querySelector('.menu a[href="#toko"]').hidden = !daftar.length;
+    $('shop').innerHTML = daftar.map((p) => `<li>
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.categoryLabel || p.category)}</p></div>
+      <p class="feat">${esc((p.features || []).join(', '))}</p>
+      <p class="price">${esc(p.price)}</p>
+      <div class="buy">${isi(p.buyUrl)
+        ? tautan(p.buyUrl, 'Beli', `Beli ${p.title}`)
+        : `<a class="link" href="#kontak" data-pesan="${esc(p.title)}" aria-label="Pesan ${esc(p.title)}">Pesan</a>`}
+        ${tautan(p.previewUrl, 'Pratinjau', `Pratinjau ${p.title}`)}</div></li>`).join('');
+  };
+  const cadangan = window.PRODUCTS_DATA || [];
+  if (location.protocol === 'file:') tampilkanProduk(cadangan);
+  else fetch('data/products.json').then((r) => (r.ok ? r.json() : cadangan)).catch(() => cadangan).then(tampilkanProduk);
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    navToggle.classList.toggle('active');
-    navToggle.setAttribute('aria-expanded', isOpen);
+  $('shop').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-pesan]');
+    if (a) $('pesan').value = `Halo, saya tertarik dengan ${a.dataset.pesan}.`;
   });
 
-  // Close mobile menu on link click
-  navMenu.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      navToggle.classList.remove('active');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // ============================================
-  // SCROLL PROGRESS BAR
-  // ============================================
-  const scrollProgress = document.getElementById('scrollProgress');
-
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    scrollProgress.style.width = `${percent}%`;
+  /* Testimoni */
+  if ((K.testimoni || []).length) {
+    $('testimoni').hidden = false;
+    $('quotes').innerHTML = K.testimoni.map((t) =>
+      `<figure><blockquote>“${esc(t.kutipan)}”</blockquote><figcaption>${esc(t.nama)}${t.peran ? `<br>${esc(t.peran)}` : ''}</figcaption></figure>`).join('');
   }
 
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  /* Kontak */
+  const wa = String(K.kontak?.whatsapp || '').replace(/\D/g, '');
+  const email = K.kontak?.email || '';
+  $('contactLinks').innerHTML = [
+    wa && [`https://wa.me/${wa}`, 'WhatsApp'],
+    email && [`mailto:${email}`, email],
+    ...Object.entries(K.sosial || {}).filter(([, u]) => isi(u)).map(([n, u]) => [u, n]),
+  ].filter(Boolean).map(([u, n]) => `<li><a href="${esc(u)}"${u.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(n)}</a></li>`).join('');
 
-  // ============================================
-  // SCROLL REVEAL — IntersectionObserver
-  // ============================================
-  const revealElements = document.querySelectorAll('.reveal');
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px',
-    }
-  );
-
-  revealElements.forEach((el) => revealObserver.observe(el));
-
-  // ============================================
-  // HERO STATS COUNTER
-  // ============================================
-  let statsAnimated = false;
-
-  function animateHeroStats() {
-    if (statsAnimated) return;
-    statsAnimated = true;
-
-    const counters = document.querySelectorAll('.hero-stat-number[data-count]');
-    counters.forEach((counter) => {
-      const target = parseInt(counter.getAttribute('data-count'), 10);
-      const duration = 2000;
-      const startTime = performance.now();
-
-      function updateCounter(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Ease out cubic
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(ease * target);
-
-        counter.textContent = current + '+';
-
-        if (progress < 1) {
-          requestAnimationFrame(updateCounter);
-        }
-      }
-
-      requestAnimationFrame(updateCounter);
-    });
-  }
-
-  // ============================================
-  // STORE FILTER
-  // ============================================
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const storeCards = document.querySelectorAll('.store-card');
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      // Update active button
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      storeCards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-
-        if (filter === 'all' || category === filter) {
-          card.style.display = '';
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            });
-          });
-        } else {
-          card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 300);
-        }
-      });
-    });
-  });
-
-  // ============================================
-  // CONTACT FORM
-  // ============================================
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-
-  contactForm.addEventListener('submit', (e) => {
+  $('send').textContent = wa ? 'Lanjut ke WhatsApp' : 'Lanjut ke email';
+  $('form').addEventListener('submit', (e) => {
     e.preventDefault();
-
-    const name = document.getElementById('contact-name').value.trim();
-    const email = document.getElementById('contact-email').value.trim();
-    const message = document.getElementById('contact-message').value.trim();
-
-    if (!name || !email || !message) {
-      formStatus.className = 'form-status error';
-      formStatus.textContent = 'Mohon isi semua field yang diperlukan.';
+    const kosong = ['nama', 'pesan'].map($).filter((el) => {
+      const salah = !el.value.trim();
+      el.setAttribute('aria-invalid', salah);
+      return salah;
+    });
+    if (kosong.length) {
+      $('status').textContent = `Isi ${kosong.map((el) => el.name).join(' dan ')} terlebih dahulu.`;
+      kosong[0].focus();
       return;
     }
-
-    // Simulate form submission
-    const submitBtn = document.getElementById('submitBtn');
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="32">
-          <animate attributeName="stroke-dashoffset" values="32;0" dur="1s" repeatCount="indefinite"/>
-        </circle>
-      </svg>
-      Mengirim...
-    `;
-
-    setTimeout(() => {
-      formStatus.className = 'form-status success';
-      formStatus.textContent = 'Pesan berhasil dikirim! Saya akan segera menghubungi kamu. 🎉';
-      contactForm.reset();
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        Kirim Pesan
-      `;
-
-      setTimeout(() => {
-        formStatus.className = 'form-status';
-      }, 5000);
-    }, 1500);
-  });
-
-  // ============================================
-  // BACK TO TOP
-  // ============================================
-  const backToTop = document.getElementById('backToTop');
-
-  function updateBackToTop() {
-    if (window.scrollY > 600) {
-      backToTop.classList.add('visible');
+    const nama = $('nama').value.trim();
+    const pesan = $('pesan').value.trim();
+    if (wa) {
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`${pesan}\n\n${nama}`)}`, '_blank', 'noopener');
+      $('status').textContent = 'WhatsApp terbuka di tab baru. Tekan kirim di sana.';
     } else {
-      backToTop.classList.remove('visible');
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Proyek dari ${nama}`)}&body=${encodeURIComponent(`${pesan}\n\n${nama}`)}`;
+      $('status').textContent = `Aplikasi emailmu akan terbuka. Jika tidak, tulis langsung ke ${email}.`;
     }
-  }
-
-  window.addEventListener('scroll', updateBackToTop, { passive: true });
-
-  backToTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ============================================
-  // CURSOR GLOW (Desktop only)
-  // ============================================
-  const cursorGlow = document.getElementById('cursorGlow');
+  /* Sembunyikan menu untuk bagian yang kosong */
+  const rapikanMenu = () => document.querySelectorAll('.menu a').forEach((a) => { a.hidden = $(a.hash.slice(1)).hidden; });
+  rapikanMenu();
 
-  if (window.matchMedia('(pointer: fine)').matches) {
-    let mouseX = 0;
-    let mouseY = 0;
-    let glowX = 0;
-    let glowY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-
-    function animateCursorGlow() {
-      // Smooth lerp
-      glowX += (mouseX - glowX) * 0.08;
-      glowY += (mouseY - glowY) * 0.08;
-
-      cursorGlow.style.left = `${glowX}px`;
-      cursorGlow.style.top = `${glowY}px`;
-
-      requestAnimationFrame(animateCursorGlow);
-    }
-
-    animateCursorGlow();
-  } else {
-    cursorGlow.style.display = 'none';
-  }
-
-  // ============================================
-  // SMOOTH ANCHOR SCROLLING
-  // ============================================
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href');
-      if (targetId === '#') return;
-
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
+  /* Menu HP */
+  const menu = $('menu');
+  const btn = $('menuBtn');
+  const setMenu = (buka) => {
+    menu.classList.toggle('open', buka);
+    btn.setAttribute('aria-expanded', buka);
+    btn.textContent = buka ? 'Tutup' : 'Menu';
+  };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); }
   });
-});
+
+  /* Tandai menu bagian yang sedang dilihat */
+  const pantau = new IntersectionObserver((entri) => entri.forEach((e) => {
+    const a = menu.querySelector(`a[href="#${e.target.id}"]`);
+    if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => pantau.observe(s));
+
+  $('year').textContent = new Date().getFullYear();
+})();

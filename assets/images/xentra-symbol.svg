@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" width="100%" height="100%">
+  <defs>
+    <!-- Electric Blue Gradient -->
+    <linearGradient id="xentraBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="50%" stop-color="#0080FF"/>
+      <stop offset="100%" stop-color="#00D2FF"/>
+    </linearGradient>
+
+    <!-- Cyber Green / Turquoise Gradient -->
+    <linearGradient id="xentraGreen" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88"/>
+      <stop offset="50%" stop-color="#00F59B"/>
+      <stop offset="100%" stop-color="#00DF9A"/>
+    </linearGradient>
+
+    <!-- Horizontal Brand Blend Gradient (Left Blue to Right Green) -->
+    <linearGradient id="xentraHGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="42%" stop-color="#0099FF"/>
+      <stop offset="58%" stop-color="#00F5D4"/>
+      <stop offset="100%" stop-color="#00FF88"/>
+    </linearGradient>
+
+    <!-- Shadow for 3D Interlocking Depth -->
+    <filter id="weaveShadowTR" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-2" dy="3" stdDeviation="3" flood-color="#050811" flood-opacity="0.85"/>
+    </filter>
+    <filter id="weaveShadowBL" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#050811" flood-opacity="0.85"/>
+    </filter>
+
+    <!-- Ambient Glow Filter -->
+    <filter id="ambientGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Background -->
+  <g opacity="0.4" filter="url(#ambientGlow)">
+    <!-- Base silhouette glow -->
+    <path d="M 18,14 L 74,14 L 222,192 L 166,192 Z" fill="#007BFF" opacity="0.3"/>
+    <path d="M 166,14 L 222,14 L 74,192 L 18,192 Z" fill="#00F59B" opacity="0.3"/>
+  </g>
+
+  <!-- ==================== BASE INTERLOCKING 'X' ==================== -->
+  
+  <!-- DIAGONAL 1: Top-Left to Bottom-Right (Blue Strand) -->
+  <!-- Two parallel strokes with uniform hollow slot, connected at top and bottom caps -->
+  <!-- Stroke 1A (Left Outer) -->
+  <polygon points="18,14 36,14 184,192 166,192" fill="url(#xentraBlue)"/>
+  
+  <!-- Stroke 1B (Right Inner) -->
+  <!-- In upper crossing, Stroke 1B passes UNDER Diagonal 2 -->
+  <polygon points="56,14 74,14 222,192 204,192" fill="url(#xentraHGrad)"/>
+  
+  <!-- Top-Left End Cap -->
+  <polygon points="18,14 74,14 66,23 26,23" fill="url(#xentraBlue)"/>
+  
+  <!-- Bottom-Right End Cap -->
+  <polygon points="166,192 222,192 214,183 174,183" fill="url(#xentraGreen)"/>
+
+
+  <!-- DIAGONAL 2: Top-Right to Bottom-Left (Green Strand) -->
+  <!-- Stroke 2A (Right Outer) -->
+  <polygon points="204,14 222,14 74,192 56,192" fill="url(#xentraGreen)"/>
+
+  <!-- Stroke 2B (Left Inner) -->
+  <polygon points="166,14 184,14 36,192 18,192" fill="url(#xentraHGrad)"/>
+
+  <!-- Top-Right End Cap -->
+  <polygon points="166,14 222,14 214,23 174,23" fill="url(#xentraGreen)"/>
+
+  <!-- Bottom-Left End Cap -->
+  <polygon points="18,192 74,192 66,183 26,183" fill="url(#xentraBlue)"/>
+
+
+  <!-- ==================== 3D INTERLOCKING WEAVE ==================== -->
+  <!-- 1. Upper Crossing: Stroke 2B (Green descending to center) weaves OVER Stroke 1B with shadow -->
+  <g filter="url(#weaveShadowTR)">
+    <!-- Segment of Stroke 2B crossing y ≈ 70..105 -->
+    <!-- (166,14) -> (18,192): dx = -148, dy = 178. slope = -0.831 -->
+    <!-- At y=75: x=115..133. At y=103: x=92..110 -->
+    <polygon points="120,68 138,68 100,105 82,105" fill="url(#xentraGreen)"/>
+  </g>
+
+  <!-- 2. Lower Crossing: Stroke 1B (Blue descending through center) weaves OVER Stroke 2B with shadow -->
+  <g filter="url(#weaveShadowBL)">
+    <!-- Segment of Stroke 1B crossing y ≈ 105..140 -->
+    <!-- (56,14) -> (204,192): dx = 148, dy = 178. slope = 0.831 -->
+    <!-- At y=105: x=131..149. At y=138: x=159..177 -->
+    <polygon points="127,100 145,100 172,135 154,135" fill="url(#xentraBlue)"/>
+  </g>
+
+  <!-- Central Diamond Highlight Accent -->
+  <polygon points="120,88 128,97 120,106 112,97" fill="#050811" opacity="0.95"/>
+</svg>

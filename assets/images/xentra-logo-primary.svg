@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 558" width="1024" height="558">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#111B33"/>
+      <stop offset="45%" stop-color="#0A0F1D"/>
+      <stop offset="100%" stop-color="#060913"/>
+    </radialGradient>
+
+    <!-- Electric Blue Gradient -->
+    <linearGradient id="pBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="50%" stop-color="#0084FF"/>
+      <stop offset="100%" stop-color="#00D2FF"/>
+    </linearGradient>
+
+    <!-- Cyber Green Gradient -->
+    <linearGradient id="pGreenGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88"/>
+      <stop offset="50%" stop-color="#00F59B"/>
+      <stop offset="100%" stop-color="#00DF9A"/>
+    </linearGradient>
+
+    <!-- Horizontal Blend Gradient -->
+    <linearGradient id="pHBlend" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="40%" stop-color="#0094FF"/>
+      <stop offset="60%" stop-color="#00F5D4"/>
+      <stop offset="100%" stop-color="#00FF88"/>
+    </linearGradient>
+
+    <!-- Accent Green Gradient for Wordmark X -->
+    <linearGradient id="pAccentX" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
+    </linearGradient>
+
+    <!-- Central Radial Light Glow -->
+    <radialGradient id="centerLight" cx="50%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#007BFF" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#00F59B" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Depth Shadow Filters -->
+    <filter id="pWeaveShadowTR" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-3" dy="4" stdDeviation="4" flood-color="#03060E" flood-opacity="0.9"/>
+    </filter>
+    <filter id="pWeaveShadowBL" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="4" stdDeviation="4" flood-color="#03060E" flood-opacity="0.9"/>
+    </filter>
+
+    <!-- Ambient Bloom -->
+    <filter id="bloomFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Michroma&amp;display=swap');
+    .wordmark-entra {
+      font-family: 'Michroma', 'Montserrat', -apple-system, sans-serif;
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: 9px;
+      fill: #F8FAFC;
+    }
+    .tagline-main {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 9.5px;
+      fill: #E2E8F0;
+    }
+    .tagline-sub {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 7px;
+      fill: #94A3B8;
+    }
+  </style>
+
+  <!-- ==================== BACKGROUND ==================== -->
+  <rect width="1024" height="558" fill="url(#bgGlow)"/>
+
+  <!-- Subtle Radial Spotlight behind Symbol -->
+  <circle cx="512" cy="210" r="260" fill="url(#centerLight)"/>
+
+  <!-- ==================== CIRCUIT BOARD TRACES ==================== -->
+  <g stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" fill="none">
+    <!-- Left Circuit Lines -->
+    <path d="M 0 350 L 120 350 L 160 390 L 220 390"/>
+    <circle cx="220" cy="390" r="4" fill="#1E293B"/>
+
+    <path d="M 0 410 L 80 410 L 110 440 L 170 440"/>
+    <circle cx="170" cy="440" r="4" fill="#1E293B"/>
+
+    <path d="M 30 290 L 90 290 L 140 340 L 210 340"/>
+    <circle cx="210" cy="340" r="4" fill="#1E293B"/>
+
+    <!-- Right Circuit Lines -->
+    <path d="M 1024 130 L 900 130 L 860 90 L 780 90"/>
+    <circle cx="780" cy="90" r="4" fill="#1E293B"/>
+
+    <path d="M 1024 180 L 930 180 L 890 140 L 820 140"/>
+    <circle cx="820" cy="140" r="4" fill="#1E293B"/>
+
+    <path d="M 980 230 L 920 230 L 870 180 L 800 180"/>
+    <circle cx="800" cy="180" r="4" fill="#1E293B"/>
+  </g>
+
+  <!-- ==================== LOGOMARK (INTERLOCKING X) ==================== -->
+  <!-- Center is at (512, 208) -->
+  <g transform="translate(512, 208)">
+    
+    <!-- Ambient Glow Base -->
+    <g opacity="0.3" filter="url(#bloomFilter)">
+      <polygon points="-90,-93 -36,-93 104,78 50,78" fill="#0066FF"/>
+      <polygon points="50,-93 104,-93 -36,78 -90,78" fill="#00FF88"/>
+    </g>
+
+    <!-- DIAGONAL 1: Top-Left to Bottom-Right (Blue Ribbon) -->
+    <!-- Stroke 1A (Left Outer) -->
+    <polygon points="-92,-94 -74,-94 74,84 56,84" fill="url(#pBlueGrad)"/>
+
+    <!-- Stroke 1B (Right Inner) -->
+    <polygon points="-54,-94 -36,-94 112,84 94,84" fill="url(#pHBlend)"/>
+
+    <!-- Top-Left End Cap -->
+    <polygon points="-92,-94 -36,-94 -44,-85 -84,-85" fill="url(#pBlueGrad)"/>
+
+    <!-- Bottom-Right End Cap -->
+    <polygon points="56,84 112,84 104,75 64,75" fill="url(#pGreenGrad)"/>
+
+    <!-- DIAGONAL 2: Top-Right to Bottom-Left (Green Ribbon) -->
+    <!-- Stroke 2A (Right Outer) -->
+    <polygon points="94,-94 112,-94 -36,84 -54,84" fill="url(#pGreenGrad)"/>
+
+    <!-- Stroke 2B (Left Inner) -->
+    <polygon points="56,-94 74,-94 -74,84 -92,84" fill="url(#pHBlend)"/>
+
+    <!-- Top-Right End Cap -->
+    <polygon points="56,-94 112,-94 104,-85 64,-85" fill="url(#pGreenGrad)"/>
+
+    <!-- Bottom-Left End Cap -->
+    <polygon points="-92,84 -36,84 -44,75 -84,75" fill="url(#pBlueGrad)"/>
+
+    <!-- ==================== 3D WEAVE OVERLAY ==================== -->
+    <!-- 1. Upper Crossing: Green weaves OVER Blue with Depth Shadow -->
+    <g filter="url(#pWeaveShadowTR)">
+      <polygon points="10,-40 28,-40 -10,-3 -28,-3" fill="url(#pGreenGrad)"/>
+    </g>
+
+    <!-- 2. Lower Crossing: Blue weaves OVER Green with Depth Shadow -->
+    <g filter="url(#pWeaveShadowBL)">
+      <polygon points="17,-7 35,-7 62,28 44,28" fill="url(#pBlueGrad)"/>
+    </g>
+
+    <!-- Center Aperture Core Void -->
+    <polygon points="0,-18 9,-9 0,0 -9,-9" fill="#0A0F1D" opacity="0.95"/>
+  </g>
+
+
+  <!-- ==================== WORDMARK: "XENTRA" ==================== -->
+  <g transform="translate(512, 362)">
+    <!-- Stylized "X" -->
+    <g transform="translate(-172, -37)">
+      <!-- Top-Left Accent: Cyber Green Slash -->
+      <polygon points="3,0 20,0 35,19 18,19" fill="url(#pAccentX)"/>
+      <!-- Bottom-Left Leg: Off-White -->
+      <polygon points="18,25 35,25 20,44 3,44" fill="#F8FAFC"/>
+      <!-- Right Chevron: Off-White -->
+      <polygon points="31,0 48,0 24,22 48,44 31,44 14,22" fill="#F8FAFC"/>
+    </g>
+
+    <!-- "ENTRA" Typography -->
+    <text x="-106" y="2" class="wordmark-entra">ENTRA</text>
+  </g>
+
+
+  <!-- ==================== TAGLINES ==================== -->
+  <!-- Tagline 1: DIGITAL SOLUTIONS -->
+  <text x="512" y="408" text-anchor="middle" class="tagline-main">DIGITAL SOLUTIONS</text>
+
+  <!-- Tagline 2: WEB • DESIGN • TECH -->
+  <text x="512" y="442" text-anchor="middle" class="tagline-sub">WEB • DESIGN • TECH</text>
+
+  <!-- High-Tech Corner Accent (like in reference image) -->
+  <path d="M 975 510 L 980 500 L 985 510 L 995 515 L 985 520 L 980 530 L 975 520 L 965 515 Z" fill="#64748B" opacity="0.4"/>
+</svg>

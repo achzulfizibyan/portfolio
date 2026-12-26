@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="100%" height="100%">
+  <defs>
+    <!-- Electric Blue Gradient -->
+    <linearGradient id="tBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="50%" stop-color="#0084FF"/>
+      <stop offset="100%" stop-color="#00D2FF"/>
+    </linearGradient>
+
+    <!-- Cyber Green Gradient -->
+    <linearGradient id="tGreenGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88"/>
+      <stop offset="50%" stop-color="#00F59B"/>
+      <stop offset="100%" stop-color="#00DF9A"/>
+    </linearGradient>
+
+    <!-- Horizontal Blend Gradient -->
+    <linearGradient id="tHBlend" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0066FF"/>
+      <stop offset="40%" stop-color="#0094FF"/>
+      <stop offset="60%" stop-color="#00F5D4"/>
+      <stop offset="100%" stop-color="#00FF88"/>
+    </linearGradient>
+
+    <!-- Accent Green Gradient for Wordmark X -->
+    <linearGradient id="tAccentX" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88"/>
+      <stop offset="100%" stop-color="#00F5D4"/>
+    </linearGradient>
+
+    <!-- Depth Shadow Filters -->
+    <filter id="tWeaveShadowTR" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-3" dy="4" stdDeviation="4" flood-color="#03060E" flood-opacity="0.9"/>
+    </filter>
+    <filter id="tWeaveShadowBL" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="4" stdDeviation="4" flood-color="#03060E" flood-opacity="0.9"/>
+    </filter>
+
+    <filter id="tBloomFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Michroma&amp;display=swap');
+    .t-entra {
+      font-family: 'Michroma', 'Montserrat', -apple-system, sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 9px;
+      fill: #F8FAFC;
+    }
+    .t-tagline-main {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 9px;
+      fill: #E2E8F0;
+    }
+    .t-tagline-sub {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 6.5px;
+      fill: #94A3B8;
+    }
+  </style>
+
+  <!-- ==================== LOGOMARK (INTERLOCKING X) ==================== -->
+  <g transform="translate(300, 150)">
+    <!-- Ambient Glow Base -->
+    <g opacity="0.25" filter="url(#tBloomFilter)">
+      <polygon points="-90,-93 -36,-93 104,78 50,78" fill="#0066FF"/>
+      <polygon points="50,-93 104,-93 -36,78 -90,78" fill="#00FF88"/>
+    </g>
+
+    <!-- DIAGONAL 1: Top-Left to Bottom-Right (Blue Ribbon) -->
+    <polygon points="-92,-94 -74,-94 74,84 56,84" fill="url(#tBlueGrad)"/>
+    <polygon points="-54,-94 -36,-94 112,84 94,84" fill="url(#tHBlend)"/>
+    <polygon points="-92,-94 -36,-94 -44,-85 -84,-85" fill="url(#tBlueGrad)"/>
+    <polygon points="56,84 112,84 104,75 64,75" fill="url(#tGreenGrad)"/>
+
+    <!-- DIAGONAL 2: Top-Right to Bottom-Left (Green Ribbon) -->
+    <polygon points="94,-94 112,-94 -36,84 -54,84" fill="url(#tGreenGrad)"/>
+    <polygon points="56,-94 74,-94 -74,84 -92,84" fill="url(#tHBlend)"/>
+    <polygon points="56,-94 112,-94 104,-85 64,-85" fill="url(#tGreenGrad)"/>
+    <polygon points="-92,84 -36,84 -44,75 -84,75" fill="url(#tBlueGrad)"/>
+
+    <!-- 3D Weave Overlays -->
+    <g filter="url(#tWeaveShadowTR)">
+      <polygon points="10,-40 28,-40 -10,-3 -28,-3" fill="url(#tGreenGrad)"/>
+    </g>
+    <g filter="url(#tWeaveShadowBL)">
+      <polygon points="17,-7 35,-7 62,28 44,28" fill="url(#tBlueGrad)"/>
+    </g>
+
+    <!-- Center Void -->
+    <polygon points="0,-18 9,-9 0,0 -9,-9" fill="#0A0F1D" opacity="0.95"/>
+  </g>
+
+  <!-- ==================== WORDMARK: "XENTRA" ==================== -->
+  <g transform="translate(300, 310)">
+    <!-- Stylized "X" -->
+    <g transform="translate(-165, -36)">
+      <polygon points="3,0 19,0 34,18 18,18" fill="url(#tAccentX)"/>
+      <polygon points="18,24 34,24 19,42 3,42" fill="#F8FAFC"/>
+      <polygon points="30,0 46,0 23,21 46,42 30,42 13,21" fill="#F8FAFC"/>
+    </g>
+
+    <!-- "ENTRA" -->
+    <text x="-100" y="2" class="t-entra">ENTRA</text>
+  </g>
+
+  <!-- ==================== TAGLINES ==================== -->
+  <text x="300" y="356" text-anchor="middle" class="t-tagline-main">DIGITAL SOLUTIONS</text>
+  <text x="300" y="388" text-anchor="middle" class="t-tagline-sub">WEB • DESIGN • TECH</text>
+</svg>

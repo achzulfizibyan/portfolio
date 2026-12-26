@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard website Zulfi Zibyan</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
+<style>
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+:root { --navy: #14204f; --text: #485272; --blue: #0066ff; --mist: #eef3fa; --line: #d5deec; --edge: #8390b0; --ochre: #e2a32b; --red: #b3261e; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1rem/1.5 "Archivo", system-ui, sans-serif; color: var(--text); background: #fff; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1, h2, h3 { color: var(--navy); font-stretch: 112%; letter-spacing: -.015em; line-height: 1.2; }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding: .8rem clamp(1rem, 3vw, 2rem); background: var(--navy); color: #fff; }
+.bar h1 { color: #fff; font-size: 1.1rem; margin-right: auto; }
+.bar a { color: #fff; text-underline-offset: .3em; }
+.state { color: #c9d3ee; }
+.btn { padding: .65rem 1.15rem; border: 0; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 620; }
+.btn:hover { background: #0052cc; }
+.btn:disabled { background: #35427a; color: #c9d3ee; cursor: default; }
+.ghost { padding: .5rem .85rem; border: 1px solid var(--edge); border-radius: 6px; background: #fff; color: var(--navy); font-weight: 560; }
+.ghost:hover { border-color: var(--blue); color: var(--blue); }
+.ghost:disabled { opacity: .4; pointer-events: none; }
+.danger { color: var(--red); }
+
+.shell { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: clamp(1.5rem, 4vw, 4rem); padding: 2rem clamp(1rem, 3vw, 2rem) 6rem; }
+.tabs { display: grid; align-content: start; gap: .2rem; position: sticky; top: 5.5rem; align-self: start; }
+.tabs button { display: flex; justify-content: space-between; padding: .7rem .9rem; border: 0; border-radius: 6px; background: none; color: var(--navy); font-weight: 560; text-align: left; }
+.tabs button:hover { background: var(--mist); }
+.tabs [aria-current] { background: var(--mist); color: var(--blue); }
+.tabs .n { color: var(--text); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.head h2 { font-size: 1.75rem; }
+.head p { max-width: 52ch; margin-top: .4rem; }
+.group + .group { margin-top: 2.5rem; }
+.group h3 { margin-bottom: 1rem; font-size: 1.25rem; }
+
+.item { border-top: 1px solid var(--line); }
+.item:last-child { border-bottom: 1px solid var(--line); }
+.item > summary { display: flex; align-items: center; gap: .9rem; min-height: 4rem; padding: .7rem .3rem; color: var(--navy); cursor: pointer; list-style: none; }
+.item > summary::-webkit-details-marker { display: none; }
+.item > summary:hover .t { color: var(--blue); }
+.item .thumb { width: 4.5rem; height: 2.6rem; object-fit: cover; border-radius: 4px; background: var(--mist); }
+.item .t { flex: 1; min-width: 0; font-weight: 620; overflow-wrap: anywhere; }
+.item .o { color: var(--blue); font-weight: 560; }
+.item[open] .o::after { content: "Tutup"; }
+.item:not([open]) .o::after { content: "Ubah"; }
+.item .in { padding: .6rem .3rem 1.6rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.tools .danger { margin-left: auto; }
+.empty { padding: 2rem; border-radius: 6px; background: var(--mist); color: var(--navy); }
+
+.field { margin-bottom: 1.15rem; }
+.field label, .field .lab { display: block; margin-bottom: .3rem; color: var(--navy); font-weight: 560; }
+.field input:not([type=file]), .field textarea { width: 100%; padding: .65rem .8rem; border: 1px solid var(--edge); border-radius: 6px; background: #fff; color: var(--navy); resize: vertical; }
+.hint { margin-top: .3rem; font-size: .9375rem; }
+.err { margin-top: .3rem; color: var(--red); font-weight: 560; font-size: .9375rem; }
+.field [aria-invalid=true] { border-color: var(--red); }
+.img { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.img img { width: 11rem; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; background: var(--mist); }
+.img .potret { width: 7rem; aspect-ratio: 1; object-fit: contain; background: var(--blue); }
+.img input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.img label { margin: 0; cursor: pointer; }
+.img input:focus-visible + label { outline: 3px solid var(--ochre); outline-offset: 2px; }
+
+.toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 9; display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100% - 2rem); padding: .85rem 1.2rem; border-radius: 6px; background: var(--navy); color: #fff; transform: translateX(-50%); }
+.toast button { flex: none; padding: .3rem; border: 0; background: none; color: #fff; font-weight: 620; text-decoration: underline; text-underline-offset: .3em; }
+
+dialog { width: min(34rem, calc(100% - 2rem)); margin: auto; padding: 1.8rem; border: 0; border-radius: 8px; color: var(--text); }
+dialog::backdrop { background: rgb(20 32 79 / .6); }
+dialog h2 { font-size: 1.4rem; margin-bottom: .7rem; }
+dialog p + p { margin-top: .7rem; }
+dialog .tools { justify-content: flex-end; }
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }
+  .tabs { position: static; grid-template-columns: 1fr 1fr; }
+  .state { order: 3; width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Dashboard website</h1>
+  <span class="state" id="state" role="status"></span>
+  <a href="index.html" target="_blank">Lihat website</a>
+  <button class="btn" id="save" type="button" disabled>Simpan</button>
+</header>
+<div class="shell">
+  <nav class="tabs" id="tabs" aria-label="Bagian website"></nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg">
+  <h2>Pilih folder website</h2>
+  <p>Supaya bisa menyimpan, dashboard perlu izin ke folder <strong>webportofolio</strong>, yaitu folder tempat file dashboard ini berada.</p>
+  <p>Setelah memilih folder, browser akan bertanya apakah perubahan boleh disimpan. Pilih izinkan.</p>
+  <div class="tools"><button class="ghost" type="button" id="dlgNo">Batal</button><button class="btn" type="button" id="dlgYes">Pilih folder</button></div>
+</dialog>
+
+<script src="data/konten.js"></script>
+<script src="data/products.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const K = structuredClone(window.KONTEN || {});
+  const D = { ...K, profil: K.profil || {}, keahlian: K.keahlian || [], proyek: K.proyek || [], testimoni: K.testimoni || [], kontak: K.kontak || {}, sosial: K.sosial || {}, produk: structuredClone(window.PRODUCTS_DATA || []) };
+
+  /* ---------- Bentuk formulir ---------- */
+  const T = (k, l, x = {}) => ({ k, l, t: 'text', ...x });
+  const URLF = (k, l, h) => T(k, l, { t: 'url', h });
+  const BAGIAN = [
+    { id: 'profil', nama: 'Profil', info: 'Kalimat dan foto di halaman depan.', grup: [{ path: 'profil', f: [
+      T('kalimat', 'Kalimat perkenalan', { t: 'area', req: 1, h: 'Tampil di bawah namamu. Satu atau dua kalimat sudah cukup.' }),
+      T('foto', 'Foto', { t: 'img', potret: 1, h: 'Paling bagus memakai PNG tanpa latar belakang, bentuk persegi.' })] }] },
+    { id: 'proyek', nama: 'Proyek', satuan: 'proyek', judul: 'judul', gambar: 'gambar', info: 'Proyek paling atas tampil paling besar di website.', f: [
+      T('judul', 'Nama proyek', { req: 1 }),
+      T('jenis', 'Jenis', { h: 'Contoh: Website sekolah, Logo dan identitas, Video animasi' }),
+      T('deskripsi', 'Deskripsi', { t: 'area' }),
+      T('teknologi', 'Alat atau teknologi', { t: 'koma', h: 'Pisahkan dengan koma. Contoh: Laravel, Tailwind CSS' }),
+      T('gambar', 'Gambar', { t: 'img', h: 'Bentuk mendatar 16:9 paling pas. Ukuran file diperkecil otomatis.' }),
+      URLF('demo', 'Tautan website'), URLF('video', 'Tautan video'), URLF('github', 'Tautan GitHub', 'Tautan yang kosong tidak ditampilkan di website.')] },
+    { id: 'keahlian', nama: 'Keahlian', satuan: 'keahlian', judul: 'judul', info: 'Bidang yang kamu kerjakan beserta alatnya.', f: [
+      T('judul', 'Nama keahlian', { req: 1 }), T('keterangan', 'Keterangan singkat', { h: 'Contoh: Desainer lepas sejak 2022' }),
+      T('deskripsi', 'Deskripsi', { t: 'area' }), T('alat', 'Alat yang dipakai', { h: 'Contoh: Adobe Photoshop, CorelDRAW, Figma' })] },
+    { id: 'produk', nama: 'Desain siap pakai', satuan: 'produk', judul: 'title', info: 'Produk desain yang kamu jual. Jika daftar ini kosong, bagiannya tidak tampil.', f: [
+      T('title', 'Nama produk', { req: 1 }), T('categoryLabel', 'Kategori', { h: 'Contoh: UI Kit, Website Template' }),
+      T('price', 'Harga', { req: 1, h: 'Contoh: Rp150.000' }),
+      T('features', 'Isi atau keunggulan', { t: 'baris', h: 'Satu poin per baris.' }),
+      URLF('previewUrl', 'Tautan pratinjau'), URLF('buyUrl', 'Tautan pembelian', 'Jika kosong, tombolnya menjadi "Pesan" dan mengarah ke form kontak.')] },
+    { id: 'testimoni', nama: 'Testimoni', satuan: 'testimoni', judul: 'nama', info: 'Isi dengan ucapan asli dari klien. Bagian ini baru tampil setelah ada isinya.', f: [
+      T('kutipan', 'Ucapan klien', { t: 'area', req: 1 }), T('nama', 'Nama klien', { req: 1 }), T('peran', 'Jabatan dan perusahaan')] },
+    { id: 'kontak', nama: 'Kontak', info: 'Tujuan pesan dari pengunjung dan akun media sosialmu.', grup: [
+      { path: 'kontak', f: [T('whatsapp', 'Nomor WhatsApp', { t: 'wa', h: 'Contoh: 081234567890. Jika diisi, form kontak memakai WhatsApp.' }), T('email', 'Email', { t: 'email', h: 'Dipakai form kontak selama nomor WhatsApp kosong.' })] },
+      { path: 'sosial', nama: 'Media sosial', f: ['GitHub', 'LinkedIn', 'Instagram', 'Dribbble', 'X'].map((n) => URLF(n, n)) }] },
+  ];
+
+  /* ---------- Keadaan ---------- */
+  let aktif = 'profil', versi = 0, tersimpan = 0, errors = {}, folder = null, menyimpan = false, timer;
+  const buka = new WeakSet();
+  const gambarBaru = new Map(); // path tujuan -> { blob, url }
+  const bagian = (id) => BAGIAN.find((b) => b.id === id);
+  const ambil = (p) => p.split('.').reduce((o, k) => o?.[k], D);
+  const pasang = (p, v) => { const a = p.split('.'); const k = a.pop(); a.reduce((o, x) => o[x], D)[k] = v; };
+  const bersihUrl = (u) => (u === '#' ? '' : u || '');
+  const src = (p) => gambarBaru.get(p)?.url || p;
+
+  const status = (teks) => {
+    const kotor = versi !== tersimpan;
+    $('save').disabled = !kotor || menyimpan;
+    $('state').textContent = teks ?? (kotor ? 'Ada perubahan yang belum disimpan' : '');
+  };
+  const berubah = () => { versi++; status(); };
+
+  const toast = (teks, aksi, fn) => {
+    clearTimeout(timer);
+    $('toast').innerHTML = `<span>${esc(teks)}</span>${aksi ? `<button type="button">${esc(aksi)}</button>` : ''}`;
+    $('toast').hidden = false;
+    if (aksi) $('toast').querySelector('button').onclick = () => { $('toast').hidden = true; fn(); };
+    timer = setTimeout(() => { $('toast').hidden = true; }, 9000);
+  };
+
+  /* ---------- Tampilan ---------- */
+  const field = (f, base) => {
+    const p = `${base}.${f.k}`, v = ambil(p), e = errors[p];
+    const ket = `${f.h ? `<p class="hint" id="${p}-h">${esc(f.h)}</p>` : ''}<p class="err" id="${p}-e" ${e ? '' : 'hidden'}>${esc(e || '')}</p>`;
+    const at = `id="${p}" data-p="${p}" data-t="${f.t}" aria-describedby="${f.h ? `${p}-h ` : ''}${p}-e" ${e ? 'aria-invalid="true"' : ''}`;
+    if (f.t === 'img') return `<div class="field"><span class="lab">${esc(f.l)}</span><div class="img">
+      ${v ? `<img ${f.potret ? 'class="potret"' : ''} src="${esc(src(v))}" alt="Gambar saat ini">` : ''}
+      <div><input type="file" accept="image/png,image/jpeg,image/webp" ${at} ${f.potret ? 'data-potret="1"' : ''}><label class="ghost" for="${p}">${v ? 'Ganti gambar' : 'Pilih gambar'}</label></div></div>${ket}</div>`;
+    const teks = f.t === 'koma' ? (v || []).join(', ') : f.t === 'baris' ? (v || []).join('\n') : f.t === 'url' ? bersihUrl(v) : v || '';
+    const label = `<label for="${p}">${esc(f.l)}${f.req ? ' (wajib)' : ''}</label>`;
+    if (f.t === 'area' || f.t === 'baris') return `<div class="field">${label}<textarea rows="${f.t === 'baris' ? 5 : 3}" ${at}>${esc(teks)}</textarea>${ket}</div>`;
+    const mode = { url: 'type="text" inputmode="url" placeholder="https://"', wa: 'type="text" inputmode="tel"', email: 'type="text" inputmode="email"' }[f.t] || 'type="text"';
+    return `<div class="field">${label}<input ${mode} ${at} value="${esc(teks)}">${ket}</div>`;
+  };
+
+  const gambarTabs = () => {
+    $('tabs').innerHTML = BAGIAN.map((b) => `<button type="button" data-tab="${b.id}" ${b.id === aktif ? 'aria-current="page"' : ''}>${esc(b.nama)}${b.f ? `<span class="n">${D[b.id].length}</span>` : ''}</button>`).join('');
+  };
+
+  const gambar = () => {
+    const b = bagian(aktif);
+    gambarTabs();
+    let isi;
+    if (b.grup) isi = b.grup.map((g) => `<section class="group">${g.nama ? `<h3>${esc(g.nama)}</h3>` : ''}${g.f.map((f) => field(f, g.path)).join('')}</section>`).join('');
+    else if (!D[b.id].length) isi = `<p class="empty">Belum ada ${b.satuan}. Klik "Tambah ${b.satuan}" untuk membuat yang pertama.</p>`;
+    else isi = D[b.id].map((it, i) => `<details class="item" data-i="${i}" ${buka.has(it) ? 'open' : ''}>
+      <summary>${b.gambar && it[b.gambar] ? `<img class="thumb" src="${esc(src(it[b.gambar]))}" alt="">` : ''}<span class="t">${esc(it[b.judul] || 'Tanpa nama')}</span><span class="o"></span></summary>
+      <div class="in">${b.f.map((f) => field(f, `${b.id}.${i}`)).join('')}
+      <div class="tools"><button class="ghost" type="button" data-geser="-1" ${i ? '' : 'disabled'}>Naikkan</button><button class="ghost" type="button" data-geser="1" ${i < D[b.id].length - 1 ? '' : 'disabled'}>Turunkan</button><button class="ghost danger" type="button" data-hapus>Hapus ${b.satuan}</button></div></div></details>`).join('');
+    $('main').innerHTML = `<div class="head"><div><h2>${esc(b.nama)}</h2><p>${esc(b.info)}</p></div>${b.f ? `<button class="ghost" type="button" data-tambah>Tambah ${b.satuan}</button>` : ''}</div>${isi}`;
+    $('main').querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => {
+      const it = D[b.id][d.dataset.i];
+      if (it && d.isConnected) d.open ? buka.add(it) : buka.delete(it);
+    }));
+  };
+
+  /* ---------- Interaksi ---------- */
+  $('tabs').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tab]');
+    if (t) { aktif = t.dataset.tab; gambar(); $('tabs').querySelector('[aria-current]').focus(); }
+  });
+
+  $('main').addEventListener('input', (e) => {
+    const { p, t } = e.target.dataset;
+    if (!p || t === 'img') return;
+    const v = e.target.value;
+    pasang(p, t === 'koma' ? v.split(',').map((x) => x.trim()).filter(Boolean) : t === 'baris' ? v.split('\n').map((x) => x.trim()).filter(Boolean) : v);
+    if (errors[p]) { delete errors[p]; e.target.removeAttribute('aria-invalid'); $(`${p}-e`).hidden = true; }
+    const b = bagian(aktif), d = e.target.closest('details');
+    if (d && p.endsWith(`.${b.judul}`)) d.querySelector('.t').textContent = v || 'Tanpa nama';
+    berubah();
+  });
+
+  $('main').addEventListener('change', async (e) => {
+    const { p, t, potret } = e.target.dataset;
+    const file = e.target.files?.[0];
+    if (t !== 'img' || !file) return;
+    const wadah = p.split('.').slice(0, -1).join('.'), kunci = p.split('.').pop(), objek = ambil(wadah);
+    try {
+      const bmp = await createImageBitmap(file);
+      const s = Math.min(1, (potret ? 1000 : 1600) / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', .86));
+      const ext = blob.type === 'image/webp' ? 'webp' : 'png';
+      const nama = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'gambar';
+      const path = `assets/images/${nama}-${Date.now().toString(36)}.${ext}`;
+      gambarBaru.set(path, { blob, url: URL.createObjectURL(blob) });
+      objek[kunci] = path;
+      berubah(); gambar();
+    } catch { toast('Gambar tidak bisa dibuka. Gunakan file JPG, PNG, atau WebP.'); }
+  });
+
+  $('main').addEventListener('click', (e) => {
+    const b = bagian(aktif), list = D[b.id];
+    if (e.target.closest('[data-tambah]')) {
+      const baru = Object.fromEntries(b.f.map((f) => [f.k, ['koma', 'baris'].includes(f.t) ? [] : '']));
+      if (b.id === 'produk') Object.assign(baru, { id: `produk-${Date.now().toString(36)}`, category: '', badge: '', image: '' });
+      list.push(baru); buka.add(baru); errors = {}; berubah(); gambar();
+      $(`${b.id}.${list.length - 1}.${b.f[0].k}`).focus();
+      return;
+    }
+    const d = e.target.closest('details');
+    if (!d) return;
+    const i = +d.dataset.i;
+    const g = e.target.closest('[data-geser]');
+    if (g) {
+      const j = i + +g.dataset.geser;
+      [list[i], list[j]] = [list[j], list[i]];
+      errors = {}; berubah(); gambar();
+      const baris = $('main').querySelector(`details[data-i="${j}"]`);
+      baris.scrollIntoView({ block: 'nearest' });
+      (baris.querySelector(`[data-geser="${g.dataset.geser}"]:not(:disabled)`) || baris.querySelector('[data-geser]:not(:disabled)'))?.focus();
+    } else if (e.target.closest('[data-hapus]')) {
+      const [item] = list.splice(i, 1);
+      errors = {}; berubah(); gambar();
+      toast(`"${item[b.judul] || 'Tanpa nama'}" dihapus.`, 'Urungkan', () => { list.splice(i, 0, item); aktif = b.id; berubah(); gambar(); });
+    }
+  });
+
+  addEventListener('beforeunload', (e) => { if (versi !== tersimpan) e.preventDefault(); });
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (!$('save').disabled) simpan(); } });
+
+  /* ---------- Periksa isi ---------- */
+  const periksa = () => {
+    errors = {};
+    let pertama;
+    const cek = (b, f, base, item) => {
+      const p = `${base}.${f.k}`;
+      let v = ambil(p), m;
+      if (typeof v === 'string') { v = v.trim(); }
+      if (f.t === 'url') {
+        v = bersihUrl(v);
+        if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) v = `https://${v}`;
+        if (v) { try { const u = new URL(v); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) throw 0; } catch { m = 'Tautan belum benar. Contoh: https://contoh.com'; } }
+      }
+      if (f.t === 'wa' && v) {
+        v = v.replace(/\D/g, '').replace(/^0/, '62').replace(/^8/, '628');
+        if (v.length < 10 || v.length > 15) m = 'Nomor belum benar. Contoh: 081234567890';
+      }
+      if (f.t === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) m = 'Email belum benar. Contoh: nama@contoh.com';
+      if (f.req && !v) m = `${f.l} perlu diisi.`;
+      if (m) { errors[p] = m; pertama ??= { b, p, item }; } else if (typeof v === 'string') pasang(p, v);
+    };
+    BAGIAN.forEach((b) => (b.grup ? b.grup.forEach((g) => g.f.forEach((f) => cek(b, f, g.path)))
+      : D[b.id].forEach((it, i) => b.f.forEach((f) => cek(b, f, `${b.id}.${i}`, it)))));
+    if (!pertama && !D.kontak.whatsapp && !D.kontak.email) {
+      errors['kontak.whatsapp'] = 'Isi nomor WhatsApp atau email supaya pengunjung bisa menghubungimu.';
+      pertama = { b: bagian('kontak'), p: 'kontak.whatsapp' };
+    }
+    if (pertama) {
+      aktif = pertama.b.id;
+      if (pertama.item) buka.add(pertama.item);
+      gambar(); $(pertama.p).focus();
+      toast('Belum disimpan. Perbaiki kolom yang ditandai merah.');
+    }
+    return !pertama;
+  };
+
+  /* ---------- Simpan ke folder ---------- */
+  const berkas = () => {
+    const { produk, ...konten } = D;
+    const isiJs = (nama, data) => `/* Dibuat oleh dashboard.html. Ubah lewat dashboard, bukan di file ini. */\nwindow.${nama} = ${JSON.stringify(data, null, 2)};\n`;
+    return {
+      'data/konten.js': isiJs('KONTEN', konten),
+      'data/products.js': isiJs('PRODUCTS_DATA', produk),
+      'data/products.json': `${JSON.stringify(produk, null, 2)}\n`,
+    };
+  };
+  const dipakai = () => { const s = JSON.stringify(D); return [...gambarBaru].filter(([p]) => s.includes(JSON.stringify(p))); };
+
+  const db = () => new Promise((ok, no) => {
+    const r = indexedDB.open('dashboard-web', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('h');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+  const ingat = async (h) => { try { (await db()).transaction('h', 'readwrite').objectStore('h').put(h, 'folder'); } catch {} };
+  const ingatan = async () => { try { const d = await db(); return await new Promise((ok) => { const r = d.transaction('h').objectStore('h').get('folder'); r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null); }); } catch { return null; } };
+
+  const folderBenar = async (h) => {
+    try { await h.getFileHandle('dashboard.html'); await (await h.getDirectoryHandle('data')).getFileHandle('konten.js'); return true; } catch { return false; }
+  };
+  const tulis = async (path, isi) => {
+    const a = path.split('/'), nama = a.pop();
+    let d = folder;
+    for (const x of a) d = await d.getDirectoryHandle(x, { create: true });
+    const w = await (await d.getFileHandle(nama, { create: true })).createWritable();
+    await w.write(isi); await w.close();
+  };
+
+  const unduh = () => {
+    const semua = [...Object.entries(berkas()).map(([p, s]) => [p, new Blob([s])]), ...dipakai().map(([p, g]) => [p, g.blob])];
+    semua.forEach(([p, blob], i) => setTimeout(() => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = p.split('/').pop(); a.click();
+    }, i * 300));
+    toast('Browser ini tidak bisa menyimpan langsung, jadi filenya diunduh. Pindahkan ke folder data dan assets/images, atau buka dashboard di Chrome atau Edge.');
+  };
+
+  async function simpan() {
+    if (menyimpan || !periksa()) return;
+    if (!window.showDirectoryPicker) return unduh();
+    if (folder) {
+      try { if (await folder.requestPermission({ mode: 'readwrite' }) !== 'granted' || !(await folderBenar(folder))) folder = null; } catch { folder = null; }
+    }
+    if (!folder) return $('dlg').showModal();
+    await tulisSemua();
+  }
+
+  async function tulisSemua() {
+    menyimpan = true; status('Menyimpan…');
+    const v = versi;
+    try {
+      for (const [p, g] of dipakai()) if (!g.tersimpan) { await tulis(p, g.blob); g.tersimpan = true; }
+      try {
+        const lama = await (await (await folder.getDirectoryHandle('data')).getFileHandle('konten.js')).getFile();
+        await tulis('data/konten.cadangan.js', await lama.text());
+      } catch {}
+      for (const [p, s] of Object.entries(berkas())) await tulis(p, s);
+      tersimpan = v; menyimpan = false; gambar();
+      status(versi === v ? 'Semua perubahan tersimpan' : undefined);
+      toast('Tersimpan. Muat ulang halaman website untuk melihat hasilnya.');
+    } catch (e) {
+      menyimpan = false; status();
+      toast(`Gagal menyimpan (${e.name}). Pastikan foldernya tidak dipindah atau dikunci program lain, lalu coba lagi.`);
+    }
+  }
+
+  $('save').addEventListener('click', simpan);
+  $('dlgNo').addEventListener('click', () => $('dlg').close());
+  $('dlgYes').addEventListener('click', async () => {
+    let h;
+    try { h = await showDirectoryPicker({ id: 'web', mode: 'readwrite' }); } catch (e) {
+      $('dlg').close();
+      if (e.name !== 'AbortError') toast('Browser tidak mengizinkan akses ke folder. Coba lagi di Chrome atau Edge.');
+      return;
+    }
+    $('dlg').close();
+    if (!(await folderBenar(h))) return toast('Itu bukan folder website. Pilih folder webportofolio yang berisi dashboard.html.');
+    folder = h; ingat(h);
+    await tulisSemua();
+  });
+
+  gambar(); status();
+  ingatan().then((h) => { folder ||= h; });
+})();
+</script>
+</body>
+</html>
