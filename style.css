@@ -101,7 +101,7 @@ h3 { font-size: 1.5rem; font-weight: 660; line-height: 1.2; letter-spacing: -.01
 
 #proyek:not([hidden]) + #desain { padding-top: 0; }
 #galeri { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: 2rem; }
-#galeri figure { flex: var(--rasio) 1 0; min-width: min(100%, 18rem); }
+#galeri figure { flex: var(--rasio) 1 0; min-width: min(100%, max(18rem, 34%)); }
 #galeri a { display: block; cursor: zoom-in; }
 #galeri img { width: 100%; aspect-ratio: var(--rasio); object-fit: contain; border-radius: 6px; outline: 1px solid var(--line); }
 #galeri a:hover img { outline-color: var(--blue); }
