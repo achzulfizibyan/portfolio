@@ -21,6 +21,13 @@ window.KONTEN = {
       jenis: "Umbul-umbul · Pondok Pesantren Nurul Furqon",
       gambar: "assets/images/nurul-furqon.webp",
       alt: "Mockup umbul-umbul hijau dengan ilustrasi dua santri dan lambang Pondok Pesantren Nurul Furqon."
+    },
+    {
+      judul: "Open PO Kaos Harlah 78",
+      jenis: "Poster promosi · P4NJ Jabodetabek-Banten",
+      gambar: "assets/images/kaos-harlah-78.webp",
+      alt: "Poster hijau dan kuning untuk pemesanan 27 desain kaos Harlah ke-78 PP Nurul Jadid, dengan contoh kaos Trilogi dan Sadar.",
+      rasio: 0.8
     }
   ],
 
