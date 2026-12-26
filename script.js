@@ -28,6 +28,12 @@
 
   /* Proyek */
   $('proyek').hidden = !(K.proyek || []).length;
+  const lihatKarya = $('lihatKarya');
+  lihatKarya.hidden = $('proyek').hidden && $('desain').hidden;
+  if (!$('proyek').hidden) {
+    lihatKarya.href = '#proyek';
+    lihatKarya.textContent = 'Lihat proyek';
+  }
   $('works').innerHTML = (K.proyek || []).map((p, i) => {
     const aksi = tautan(p.demo, 'Buka website', `Buka website ${p.judul}`) + tautan(p.video, 'Tonton video', `Tonton video ${p.judul}`) + tautan(p.github, 'Lihat kode', `Lihat kode ${p.judul}`);
     return `<article class="work">

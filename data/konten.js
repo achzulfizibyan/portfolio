@@ -70,35 +70,7 @@ window.KONTEN = {
   },
 
   // Proyek pertama tampil paling besar.
-  proyek: [
-    {
-      judul: "ShopTech",
-      jenis: "Platform e-commerce",
-      deskripsi: "Toko online lengkap dengan dashboard admin, manajemen produk, pembayaran, dan analitik real-time.",
-      teknologi: ["Next.js", "TypeScript", "Prisma", "Stripe"],
-      gambar: "assets/images/project-ecommerce.webp",
-      demo: "",
-      github: ""
-    },
-    {
-      judul: "Synergy",
-      jenis: "Dashboard analitik SaaS",
-      deskripsi: "Visualisasi data interaktif, laporan real-time, dan manajemen tim dalam satu dashboard.",
-      teknologi: ["React", "TypeScript", "D3.js", "Node.js"],
-      gambar: "assets/images/project-saas.webp",
-      demo: "",
-      github: ""
-    },
-    {
-      judul: "ZenithFlow",
-      jenis: "Aplikasi manajemen tugas",
-      deskripsi: "Papan Kanban dengan kolaborasi tim real-time dan integrasi kalender.",
-      teknologi: ["Next.js", "Socket.io", "MongoDB", "Tailwind CSS"],
-      gambar: "assets/images/project-taskapp.webp",
-      demo: "",
-      github: ""
-    }
-  ],
+  proyek: [],
 
   // Isi hanya dengan ucapan asli dari klien. Bagian testimoni baru muncul
   // setelah ada minimal satu. Contoh format:

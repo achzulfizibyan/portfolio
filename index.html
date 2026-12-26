@@ -17,14 +17,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#proyek">Langsung ke isi</a>
+  <a class="skip" href="#beranda">Langsung ke isi</a>
 
   <header class="nav" id="nav">
     <div class="wrap nav-row">
       <a class="brand" href="#beranda">Zulfi Zibyan</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav class="menu" id="menu" aria-label="Navigasi utama">
-        <a href="#proyek">Proyek</a>
+        <a href="#proyek" hidden>Proyek</a>
         <a href="#desain" hidden>Desain grafis</a>
         <a href="#keahlian">Keahlian</a>
         <a href="#toko">Desain siap pakai</a>
@@ -41,7 +41,7 @@
           <p id="kalimat">Saya mendesain, lalu membangunnya jadi web dengan vibe coding. Web developer dan desainer grafis lepas, berkarya sejak 2021.</p>
           <div class="actions">
             <a class="btn" href="#kontak">Ceritakan proyekmu</a>
-            <a class="link" href="#proyek">Lihat proyek</a>
+            <a class="link" id="lihatKarya" href="#desain" hidden>Lihat desain</a>
           </div>
         </div>
         <div class="hero-art">
@@ -50,7 +50,7 @@
       </div>
     </section>
 
-    <section class="block" id="proyek">
+    <section class="block" id="proyek" hidden>
       <div class="wrap">
         <h2>Proyek pilihan</h2>
         <div class="works" id="works"></div>
