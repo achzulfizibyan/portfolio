@@ -17,10 +17,11 @@ window.KONTEN = {
       rasio: 1.5
     },
     {
-      judul: "Ayo Mondok",
-      jenis: "Umbul-umbul · Pondok Pesantren Nurul Furqon",
-      gambar: "assets/images/nurul-furqon.webp",
-      alt: "Mockup umbul-umbul hijau dengan ilustrasi dua santri dan lambang Pondok Pesantren Nurul Furqon."
+      judul: "Ayo Mondok — Lima Variasi Warna",
+      jenis: "Seri umbul-umbul · Pondok Pesantren Nurul Furqon",
+      gambar: "assets/images/nurul-furqon-5-variasi.webp",
+      alt: "Lima umbul-umbul Ayo Mondok berdampingan dengan ilustrasi dua santri dan variasi garis lengkung hijau, biru, dan kuning.",
+      rasio: 3000 / 2366
     },
     {
       judul: "Open PO Kaos Harlah 78",
