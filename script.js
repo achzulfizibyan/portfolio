@@ -16,6 +16,16 @@
       <dd><p>${esc(k.deskripsi)}</p>${k.alat ? `<p class="tools">${esc(k.alat)}</p>` : ''}</dd></div>`).join('');
   }
 
+  const desain = (K.desain || []).filter((d) => d.gambar);
+  $('desain').hidden = !desain.length;
+  $('galeri').innerHTML = desain.map((d) => `
+    <figure style="--rasio: ${Number(d.rasio) || 1}">
+      <a href="${esc(d.gambar)}" target="_blank" rel="noopener" aria-label="Perbesar ${esc(d.judul)} di tab baru">
+        <img src="${esc(d.gambar)}" loading="lazy" alt="${esc(d.alt || d.judul)}">
+      </a>
+      <figcaption><h3>${esc(d.judul)}</h3>${esc(d.jenis)}</figcaption>
+    </figure>`).join('');
+
   /* Proyek */
   $('proyek').hidden = !(K.proyek || []).length;
   $('works').innerHTML = (K.proyek || []).map((p, i) => {

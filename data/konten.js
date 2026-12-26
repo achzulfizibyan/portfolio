@@ -8,6 +8,22 @@ window.KONTEN = {
     foto: "assets/images/zulfi.webp"
   },
 
+  desain: [
+    {
+      judul: "Dies Maulidiyah XXIV Mayapada",
+      jenis: "Banner acara · Universitas PGRI Sumenep",
+      gambar: "assets/images/mayapada.webp",
+      alt: "Banner perayaan 24 tahun Mayapada dengan ilustrasi pendaki dan enam agenda kegiatan.",
+      rasio: 1.5
+    },
+    {
+      judul: "Ayo Mondok",
+      jenis: "Umbul-umbul · Pondok Pesantren Nurul Furqon",
+      gambar: "assets/images/nurul-furqon.webp",
+      alt: "Mockup umbul-umbul hijau dengan ilustrasi dua santri dan lambang Pondok Pesantren Nurul Furqon."
+    }
+  ],
+
   keahlian: [
     {
       judul: "Pengembangan web",

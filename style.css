@@ -99,6 +99,14 @@ h3 { font-size: 1.5rem; font-weight: 660; line-height: 1.2; letter-spacing: -.01
 .work:first-child h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .work:first-child .desc { margin-top: 0; }
 
+#proyek:not([hidden]) + #desain { padding-top: 0; }
+#galeri { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: 2rem; }
+#galeri figure { flex: var(--rasio) 1 0; min-width: min(100%, 18rem); }
+#galeri a { display: block; cursor: zoom-in; }
+#galeri img { width: 100%; aspect-ratio: var(--rasio); object-fit: contain; border-radius: 6px; outline: 1px solid var(--line); }
+#galeri a:hover img { outline-color: var(--blue); }
+#galeri figcaption { margin-top: 1rem; }
+
 /* Keahlian */
 .skills { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .skills > div { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem var(--gap); padding-block: 2rem; border-top: 1px solid #c3d0e4; }

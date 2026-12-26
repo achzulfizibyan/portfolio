@@ -114,6 +114,7 @@ dialog .tools { justify-content: flex-end; }
   const K = structuredClone(window.KONTEN || {});
   const D = { ...K, profil: K.profil || {}, keahlian: K.keahlian || [], proyek: K.proyek || [], testimoni: K.testimoni || [], kontak: K.kontak || {}, sosial: K.sosial || {}, produk: structuredClone(window.PRODUCTS_DATA || []) };
 
+  D.desain ??= [];
   /* ---------- Bentuk formulir ---------- */
   const T = (k, l, x = {}) => ({ k, l, t: 'text', ...x });
   const URLF = (k, l, h) => T(k, l, { t: 'url', h });
@@ -128,6 +129,9 @@ dialog .tools { justify-content: flex-end; }
       T('teknologi', 'Alat atau teknologi', { t: 'koma', h: 'Pisahkan dengan koma. Contoh: Laravel, Tailwind CSS' }),
       T('gambar', 'Gambar', { t: 'img', h: 'Bentuk mendatar 16:9 paling pas. Ukuran file diperkecil otomatis.' }),
       URLF('demo', 'Tautan website'), URLF('video', 'Tautan video'), URLF('github', 'Tautan GitHub', 'Tautan yang kosong tidak ditampilkan di website.')] },
+    { id: 'desain', nama: 'Desain grafis', satuan: 'desain', judul: 'judul', gambar: 'gambar', info: 'Klik gambar di portofolio untuk melihat detailnya di tab baru.', f: [
+      T('judul', 'Nama desain', { req: 1 }), T('jenis', 'Jenis desain dan organisasi'),
+      T('gambar', 'Gambar', { t: 'img', req: 1 }), T('alt', 'Deskripsi gambar untuk pembaca layar')] },
     { id: 'keahlian', nama: 'Keahlian', satuan: 'keahlian', judul: 'judul', info: 'Bidang yang kamu kerjakan beserta alatnya.', f: [
       T('judul', 'Nama keahlian', { req: 1 }), T('keterangan', 'Keterangan singkat', { h: 'Contoh: Desainer lepas sejak 2022' }),
       T('deskripsi', 'Deskripsi', { t: 'area' }), T('alat', 'Alat yang dipakai', { h: 'Contoh: Adobe Photoshop, CorelDRAW, Figma' })] },
@@ -238,6 +242,7 @@ dialog .tools { justify-content: flex-end; }
       const path = `assets/images/${nama}-${Date.now().toString(36)}.${ext}`;
       gambarBaru.set(path, { blob, url: URL.createObjectURL(blob) });
       objek[kunci] = path;
+      if (p.startsWith('desain.')) objek.rasio = c.width / c.height;
       berubah(); gambar();
     } catch { toast('Gambar tidak bisa dibuka. Gunakan file JPG, PNG, atau WebP.'); }
   });
