@@ -122,12 +122,12 @@ dialog .tools { justify-content: flex-end; }
     { id: 'profil', nama: 'Profil', info: 'Kalimat dan foto di halaman depan.', grup: [{ path: 'profil', f: [
       T('kalimat', 'Kalimat perkenalan', { t: 'area', req: 1, h: 'Tampil di bawah namamu. Satu atau dua kalimat sudah cukup.' }),
       T('foto', 'Foto', { t: 'img', potret: 1, h: 'Paling bagus memakai PNG tanpa latar belakang, bentuk persegi.' })] }] },
-    { id: 'proyek', nama: 'Proyek', satuan: 'proyek', judul: 'judul', gambar: 'gambar', info: 'Proyek paling atas tampil paling besar di website.', f: [
+    { id: 'proyek', nama: 'Proyek', satuan: 'proyek', judul: 'judul', gambar: 'gambar', info: 'Atur urutan proyek dengan tombol Naikkan dan Turunkan.', f: [
       T('judul', 'Nama proyek', { req: 1 }),
       T('jenis', 'Jenis', { h: 'Contoh: Website sekolah, Logo dan identitas, Video animasi' }),
       T('deskripsi', 'Deskripsi', { t: 'area' }),
       T('teknologi', 'Alat atau teknologi', { t: 'koma', h: 'Pisahkan dengan koma. Contoh: Laravel, Tailwind CSS' }),
-      T('gambar', 'Gambar', { t: 'img', h: 'Bentuk mendatar 16:9 paling pas. Ukuran file diperkecil otomatis.' }),
+      T('gambar', 'Gambar', { t: 'img', h: 'Gambar tampil utuh dalam bingkai 4:3. Ukuran file diperkecil otomatis.' }),
       URLF('demo', 'Tautan website'), URLF('video', 'Tautan video'), URLF('github', 'Tautan GitHub', 'Tautan yang kosong tidak ditampilkan di website.')] },
     { id: 'desain', nama: 'Desain grafis', satuan: 'desain', judul: 'judul', gambar: 'gambar', info: 'Klik gambar di portofolio untuk melihat detailnya di tab baru.', f: [
       T('judul', 'Nama desain', { req: 1 }), T('jenis', 'Jenis desain dan organisasi'),
@@ -242,7 +242,6 @@ dialog .tools { justify-content: flex-end; }
       const path = `assets/images/${nama}-${Date.now().toString(36)}.${ext}`;
       gambarBaru.set(path, { blob, url: URL.createObjectURL(blob) });
       objek[kunci] = path;
-      if (p.startsWith('desain.')) objek.rasio = c.width / c.height;
       berubah(); gambar();
     } catch { toast('Gambar tidak bisa dibuka. Gunakan file JPG, PNG, atau WebP.'); }
   });

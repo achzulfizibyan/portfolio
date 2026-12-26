@@ -13,29 +13,25 @@ window.KONTEN = {
       judul: "Dies Maulidiyah XXIV Mayapada",
       jenis: "Banner acara · Universitas PGRI Sumenep",
       gambar: "assets/images/mayapada.webp",
-      alt: "Banner perayaan 24 tahun Mayapada dengan ilustrasi pendaki dan enam agenda kegiatan.",
-      rasio: 1.5
+      alt: "Banner perayaan 24 tahun Mayapada dengan ilustrasi pendaki dan enam agenda kegiatan."
     },
     {
       judul: "Ayo Mondok — Lima Variasi Warna",
       jenis: "Seri umbul-umbul · Pondok Pesantren Nurul Furqon",
       gambar: "assets/images/nurul-furqon-5-variasi.webp",
-      alt: "Lima umbul-umbul Ayo Mondok berdampingan dengan ilustrasi dua santri dan variasi garis lengkung hijau, biru, dan kuning.",
-      rasio: 3000 / 2366
+      alt: "Lima umbul-umbul Ayo Mondok berdampingan dengan ilustrasi dua santri dan variasi garis lengkung hijau, biru, dan kuning."
     },
     {
       judul: "Open PO Kaos Harlah 78",
       jenis: "Poster promosi · P4NJ Jabodetabek-Banten",
       gambar: "assets/images/kaos-harlah-78.webp",
-      alt: "Poster hijau dan kuning untuk pemesanan 27 desain kaos Harlah ke-78 PP Nurul Jadid, dengan contoh kaos Trilogi dan Sadar.",
-      rasio: 0.8
+      alt: "Poster hijau dan kuning untuk pemesanan 27 desain kaos Harlah ke-78 PP Nurul Jadid, dengan contoh kaos Trilogi dan Sadar."
     },
     {
       judul: "Ziffa Black Macha",
       jenis: "Desain kemasan · Pola dan pratinjau cetak",
       gambar: "assets/images/ziffa.webp",
-      alt: "Pola kemasan Ziffa beserta ukuran dalam milimeter di samping pratinjau cetak berwarna hijau, hitam, dan emas.",
-      rasio: 2400 / 2007
+      alt: "Pola kemasan Ziffa beserta ukuran dalam milimeter di samping pratinjau cetak berwarna hijau, hitam, dan emas."
     }
   ],
 
@@ -76,7 +72,7 @@ window.KONTEN = {
     X: ""
   },
 
-  // Proyek pertama tampil paling besar.
+  // Urutan proyek mengikuti daftar ini.
   proyek: [
     {
       judul: "Pondok Pesantren Nurul Furqon",
