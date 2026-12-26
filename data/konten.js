@@ -32,6 +32,12 @@ window.KONTEN = {
       jenis: "Desain kemasan · Pola dan pratinjau cetak",
       gambar: "assets/images/ziffa.webp",
       alt: "Pola kemasan Ziffa beserta ukuran dalam milimeter di samping pratinjau cetak berwarna hijau, hitam, dan emas."
+    },
+    {
+      judul: "Garasi Desain",
+      jenis: "Banner promosi · Jasa desain grafis dan produk digital",
+      gambar: "assets/images/garasi-desain.webp",
+      alt: "Banner Garasi Desain dengan slogan “Solusi Desain Kreatif & Cepat” di samping ilustrasi meja kerja, monitor, dan tablet grafis."
     }
   ],
 
