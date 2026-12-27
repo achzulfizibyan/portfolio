@@ -38,6 +38,12 @@ window.KONTEN = {
       jenis: "Banner promosi · Jasa desain grafis dan produk digital",
       gambar: "assets/images/garasi-desain.webp",
       alt: "Banner Garasi Desain dengan slogan “Solusi Desain Kreatif & Cepat” di samping ilustrasi meja kerja, monitor, dan tablet grafis."
+    },
+    {
+      judul: "Kalender Nurul Furqon 2027",
+      jenis: "Kalender dinding · Mei–Agustus 2027",
+      gambar: "assets/images/kalender-nurul-furqon-2027.webp",
+      alt: "Foto wisuda santri Pondok Pesantren Nurul Furqon di atas empat tabel kalender Mei hingga Agustus 2027 dengan aksen biru dan jingga."
     }
   ],
 
