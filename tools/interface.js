@@ -1,5 +1,5 @@
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
-import {createElement, ArrowDown, ArrowUpRight, Mail, MessageCircle, Send, ZoomIn, Menu, X, Github, Link, ShoppingBag} from 'lucide';
+import {createElement, ArrowDown, ArrowUpRight, Mail, MessageCircle, Send, ZoomIn, Menu, X, Pause, Play, Github, Link, ShoppingBag} from 'lucide';
 
 const icon = node => {
   const svg = createElement(node);
@@ -85,4 +85,51 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
     targets.forEach(el => reveal.observe(el));
   };
   window.addEventListener('scroll', () => animate().catch(() => {}), {once:true, passive:true});
+}
+
+
+const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+for (const card of document.querySelectorAll('#galeri a, .work img')) {
+  card.addEventListener('pointermove', e => {
+    if (reduced.matches || !mouse.matches || e.pointerType === 'touch') return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--rx', (0.5 - (e.clientY - rect.top) / rect.height) * 8 + 'deg');
+    card.style.setProperty('--ry', ((e.clientX - rect.left) / rect.width - 0.5) * 10 + 'deg');
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--rx');
+    card.style.removeProperty('--ry');
+  });
+}
+
+const canvas = document.querySelector('#studio');
+const control = document.querySelector('#motion');
+let paused = false;
+function updateMotion() {
+  const stop = paused || reduced.matches;
+  canvas.toggleAttribute('data-paused', stop);
+  control.hidden = reduced.matches || !canvas.hasAttribute('data-ready');
+  control.replaceChildren(icon(stop ? Play : Pause));
+  control.title = stop ? 'Putar animasi' : 'Jeda animasi';
+  control.setAttribute('aria-label', control.title);
+  canvas.dispatchEvent(new Event('motionchange'));
+}
+canvas.addEventListener('ready', updateMotion);
+control.addEventListener('click', () => { paused = !paused; updateMotion(); });
+reduced.addEventListener('change', updateMotion);
+updateMotion();
+if (!reduced.matches && !navigator.connection?.saveData) {
+  const start = () => {
+    if (reduced.matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      load('studio').catch(() => { canvas.hidden = true; });
+    });
+    observer.observe(canvas);
+  };
+  window.addEventListener('load', () => {
+    if (window.requestIdleCallback) window.requestIdleCallback(start, {timeout:1500});
+    else start();
+  }, {once:true});
 }

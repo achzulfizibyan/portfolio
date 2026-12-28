@@ -12,6 +12,7 @@
     "gsap": "3.15.1",
     "lighthouse": "13.9.1",
     "lucide": "0.468.0",
-    "photoswipe": "5.4.4"
+    "photoswipe": "5.4.4",
+    "three": "0.180.0"
   }
 }

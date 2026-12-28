@@ -84,6 +84,26 @@ h3 { font-size: 1.5rem; font-weight: 660; line-height: 1.2; letter-spacing: -.01
 .hero-art { position: relative; display: grid; align-items: end; padding-top: 3rem; }
 .hero-art::before { content: ""; position: absolute; inset: 0 -50vw 0 0; background: var(--blue); }
 .hero-art img { position: relative; width: 100%; }
+#studio {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; height: auto; aspect-ratio: 1; pointer-events: none;
+}
+#motion {
+  position: absolute; right: .75rem; bottom: 1rem; display: grid; place-items: center;
+  width: 44px; height: 44px; background: #101e49da; border-radius: 50%;
+  border: 1px solid #ffffff70; color: white; cursor: pointer;
+}
+#motion .icon { margin: 0; }
+#motion:hover { background: var(--navy); }
+@media (max-width: 860px) { #studio { max-width: 27rem; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #galeri a, .work img { transition: transform .32s ease-out, box-shadow .32s; border-radius: 8px; }
+  #galeri a:hover, .work img:hover {
+    transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(7px);
+    box-shadow: 0 16px 32px -12px #14204f55;
+    transition-duration: .13s;
+  }
+}
 
 /* Pratinjau proyek dan desain */
 .works, #galeri {
@@ -172,7 +192,7 @@ form .btn { justify-self: start; }
 }
 
 /* Ikon dan galeri */
-.icon { width: 1.15em; height: 1.15em; vertical-align: -.2em; stroke-width: 1.8; }
+.icon { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; stroke-width: 1.8; }
 .icon:first-child { margin-right: .45em; }
 .icon:last-child:not(:first-child) { margin-left: .45em; }
 #galeri a { position: relative; }
