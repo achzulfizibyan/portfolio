@@ -18,13 +18,31 @@
 
   const desain = (K.desain || []).filter((d) => d.gambar);
   $('desain').hidden = !desain.length;
-  $('galeri').innerHTML = desain.map((d) => `
-    <figure>
-      <a href="${esc(d.gambar)}" target="_blank" rel="noopener" aria-label="Perbesar ${esc(d.judul)} di tab baru">
-        <img src="${esc(d.gambar)}" loading="lazy" alt="${esc(d.alt || d.judul)}">
+  const previews = window.PREVIEWS || {};
+  $('galeri').innerHTML = desain.map((d) => {
+    const preview = previews[d.gambar];
+    const {width, height} = preview || d;
+    const size = width && height ? `data-pswp-width="${Number(width)}" data-pswp-height="${Number(height)}"` : '';
+    return `<figure>
+      <a href="${esc(d.gambar)}" ${size} target="_blank" rel="noopener" aria-label="Perbesar ${esc(d.judul)} di tab baru">
+        <img data-src="${esc(preview?.src || d.gambar)}" decoding="async" alt="${esc(d.alt || d.judul)}">
       </a>
       <figcaption><h3>${esc(d.judul)}</h3>${esc(d.jenis)}</figcaption>
-    </figure>`).join('');
+    </figure>`;
+  }).join('');
+
+  const loadPreview = img => {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  };
+  const nearby = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      loadPreview(entry.target);
+      nearby.unobserve(entry.target);
+    }
+  }, {rootMargin: '450px 0px'});
+  $('galeri').querySelectorAll('img').forEach(img => nearby ? nearby.observe(img) : loadPreview(img));
 
   /* Proyek */
   $('proyek').hidden = !(K.proyek || []).length;
@@ -34,10 +52,10 @@
     lihatKarya.href = '#proyek';
     lihatKarya.textContent = 'Lihat proyek';
   }
-  $('works').innerHTML = (K.proyek || []).map((p, i) => {
+  $('works').innerHTML = (K.proyek || []).map((p) => {
     const aksi = tautan(p.demo, 'Buka website', `Buka website ${p.judul}`) + tautan(p.video, 'Tonton video', `Tonton video ${p.judul}`) + tautan(p.github, 'Lihat kode', `Lihat kode ${p.judul}`);
     return `<article class="work">
-      ${p.gambar ? `<img src="${esc(p.gambar)}" alt="Tampilan ${esc(p.judul)}" width="1376" height="768" ${i ? 'loading="lazy"' : ''}>` : ''}
+      ${p.gambar ? `<img src="${esc(previews[p.gambar]?.src || p.gambar)}" alt="Tampilan ${esc(p.judul)}" width="1376" height="768" loading="lazy" decoding="async">` : ''}
       <div class="work-text">
         <div><h3>${esc(p.judul)}</h3><p class="kind">${esc(p.jenis)}</p></div>
         <div><p class="desc">${esc(p.deskripsi)}</p><p class="tools">${esc((p.teknologi || []).join(', '))}</p>

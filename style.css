@@ -170,3 +170,20 @@ form .btn { justify-self: start; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Ikon dan galeri */
+.icon { width: 1.15em; height: 1.15em; vertical-align: -.2em; stroke-width: 1.8; }
+.icon:first-child { margin-right: .45em; }
+.icon:last-child:not(:first-child) { margin-left: .45em; }
+#galeri a { position: relative; }
+#galeri a .icon {
+  position: absolute; right: .85rem; bottom: .85rem; margin: 0;
+  width: 2.5rem; height: 2.5rem; padding: .6rem; border-radius: 50%;
+  color: white; background: #14204fe6; box-shadow: 0 2px 8px #14204f24;
+}
+#galeri a:is(:hover,:focus-visible) .icon { background: var(--blue); }
+.pswp__caption {
+  position: absolute; bottom: 0; width: 100%; padding: .8rem 1rem;
+  color: white; background: #080e20cf; text-align: center; pointer-events: none;
+}
+.pswp--zoomed-in .pswp__caption { display: none; }

@@ -1,0 +1,17 @@
+{
+  "name": "zulfi-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "audit": "node -e \"require('fs').mkdirSync('.lighthouse',{recursive:true})\" && lighthouse http://127.0.0.1:8765/ --chrome-flags=--headless --quiet --output=json --output-path=./.lighthouse/report.json",
+    "previews": "node -r ./tools/local-wasm.cjs tools/previews.cjs"
+  },
+  "devDependencies": {
+    "@squoosh/lib": "0.5.3",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.1",
+    "lighthouse": "13.9.1",
+    "lucide": "0.468.0",
+    "photoswipe": "5.4.4"
+  }
+}
