@@ -73,7 +73,7 @@ window.KONTEN = {
     // Jika diisi, form kontak otomatis terkirim lewat WhatsApp.
     whatsapp: "",
     // Dipakai form kontak selama nomor WhatsApp masih kosong.
-    email: "hello@zulfizibyan.dev"
+    email: "zulfi0375@gmail.com"
   },
 
   sosial: {

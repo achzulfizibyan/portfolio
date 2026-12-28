@@ -63,7 +63,7 @@
       </div></article>`;
   }).join('');
 
-  /* Desain siap pakai: products.json saat online, products.js saat dibuka langsung dari folder */
+  /* Tampilkan katalog hanya setelah ada produk di dashboard. */
   const tampilkanProduk = (daftar) => {
     $('toko').hidden = !daftar.length;
     document.querySelector('.menu a[href="#toko"]').hidden = !daftar.length;
@@ -76,9 +76,7 @@
         : `<a class="link" href="#kontak" data-pesan="${esc(p.title)}" aria-label="Pesan ${esc(p.title)}">Pesan</a>`}
         ${tautan(p.previewUrl, 'Pratinjau', `Pratinjau ${p.title}`)}</div></li>`).join('');
   };
-  const cadangan = window.PRODUCTS_DATA || [];
-  if (location.protocol === 'file:') tampilkanProduk(cadangan);
-  else fetch('data/products.json').then((r) => (r.ok ? r.json() : cadangan)).catch(() => cadangan).then(tampilkanProduk);
+  tampilkanProduk(window.PRODUCTS_DATA || []);
 
   $('shop').addEventListener('click', (e) => {
     const a = e.target.closest('[data-pesan]');
