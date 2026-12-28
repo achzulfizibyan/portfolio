@@ -115,22 +115,33 @@ dialog .tools { justify-content: flex-end; }
   const D = { ...K, profil: K.profil || {}, keahlian: K.keahlian || [], proyek: K.proyek || [], testimoni: K.testimoni || [], kontak: K.kontak || {}, sosial: K.sosial || {}, produk: structuredClone(window.PRODUCTS_DATA || []) };
 
   D.desain ??= [];
+  D.layanan ??= []; D.pengalaman ??= []; D.faq ??= [];
   /* ---------- Bentuk formulir ---------- */
   const T = (k, l, x = {}) => ({ k, l, t: 'text', ...x });
   const URLF = (k, l, h) => T(k, l, { t: 'url', h });
   const BAGIAN = [
     { id: 'profil', nama: 'Profil', info: 'Kalimat dan foto di halaman depan.', grup: [{ path: 'profil', f: [
+      T('goatcounter', 'Kode situs GoatCounter', { h: 'Opsional. Kosongkan untuk menonaktifkan statistik. Untuk contoh.goatcounter.com, isi contoh.' }),
+      T('status', 'Status freelance', { h: 'Kosongkan untuk menyembunyikan status.' }),
+      T('tentang', 'Tentang saya', { t: 'area' }),
       T('kalimat', 'Kalimat perkenalan', { t: 'area', req: 1, h: 'Tampil di bawah namamu. Satu atau dua kalimat sudah cukup.' }),
       T('foto', 'Foto', { t: 'img', potret: 1, h: 'Paling bagus memakai PNG tanpa latar belakang, bentuk persegi.' })] }] },
+    ...[['layanan','Layanan','layanan'], ['pengalaman','Pengalaman','pengalaman'], ['faq','FAQ','pertanyaan']].map(([id,nama,satuan]) => ({
+      id, nama, satuan, judul: 'judul', info: 'Kosongkan daftar untuk menyembunyikan bagian ini.', f: [
+        ...(id === 'pengalaman' ? [T('periode','Periode')] : []),
+        T('judul',id === 'faq' ? 'Pertanyaan' : 'Judul',{req:1}),
+        T('deskripsi',id === 'faq' ? 'Jawaban' : 'Deskripsi',{t:'area',req:1})]
+    })),
     { id: 'proyek', nama: 'Proyek', satuan: 'proyek', judul: 'judul', gambar: 'gambar', info: 'Atur urutan proyek dengan tombol Naikkan dan Turunkan.', f: [
       T('judul', 'Nama proyek', { req: 1 }),
       T('jenis', 'Jenis', { h: 'Contoh: Website sekolah, Logo dan identitas, Video animasi' }),
       T('deskripsi', 'Deskripsi', { t: 'area' }),
+      T('detail', 'Detail proyek', { t: 'area' }),
       T('teknologi', 'Alat atau teknologi', { t: 'koma', h: 'Pisahkan dengan koma. Contoh: Laravel, Tailwind CSS' }),
       T('gambar', 'Gambar', { t: 'img', h: 'Gambar tampil utuh dalam bingkai 4:3. Ukuran file diperkecil otomatis.' }),
       URLF('demo', 'Tautan website'), URLF('video', 'Tautan video'), URLF('github', 'Tautan GitHub', 'Tautan yang kosong tidak ditampilkan di website.')] },
-    { id: 'desain', nama: 'Desain grafis', satuan: 'desain', judul: 'judul', gambar: 'gambar', info: 'Klik gambar di portofolio untuk melihat detailnya di tab baru.', f: [
-      T('judul', 'Nama desain', { req: 1 }), T('jenis', 'Jenis desain dan organisasi'),
+    { id: 'desain', nama: 'Desain grafis', satuan: 'desain', judul: 'judul', gambar: 'gambar', info: 'Klik gambar di portofolio untuk memperbesar tampilan.', f: [
+      T('judul', 'Nama desain', { req: 1 }), T('kategori', 'Kategori filter'), T('jenis', 'Jenis desain dan organisasi'),
       T('gambar', 'Gambar', { t: 'img', req: 1 }), T('alt', 'Deskripsi gambar untuk pembaca layar')] },
     { id: 'keahlian', nama: 'Keahlian', satuan: 'keahlian', judul: 'judul', info: 'Bidang yang kamu kerjakan beserta alatnya.', f: [
       T('judul', 'Nama keahlian', { req: 1 }), T('keterangan', 'Keterangan singkat', { h: 'Contoh: Desainer lepas sejak 2022' }),
