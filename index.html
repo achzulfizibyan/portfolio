@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://achzulfizibyan.github.io/portfolio/">
+  <script>try { if(localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <title>Ach Zulfi Zibyan, web developer dan desainer grafis</title>
+  <meta name="description" content="Portofolio Ach Zulfi Zibyan, web developer dan desainer grafis lepas. Mendesain sekaligus membangun website dan aplikasi web.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Ach Zulfi Zibyan, web developer dan desainer grafis">
+  <meta property="og:description" content="Mendesain sekaligus membangun website dan aplikasi web.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://achzulfizibyan.github.io/portfolio/assets/images/og.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:image:alt" content="Portofolio Ach Zulfi Zibyan">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Ach Zulfi Zibyan","jobTitle":"Web developer dan desainer grafis"}}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg">
+  <link rel="apple-touch-icon" href="assets/images/icon-180.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/vendor/photoswipe.css" media="print" onload="this.media='all'">
+</head>
+<body>
+  <a class="skip" href="#beranda">Langsung ke isi</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#beranda">Zulfi Zibyan</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#proyek" hidden>Proyek</a>
+        <a href="#desain" hidden>Desain grafis</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#toko" hidden>Desain siap pakai</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="prefs"><a id="language" href="?lang=en" lang="en" aria-label="EN · English">EN</a><button type="button" id="theme" aria-label="Mode gelap" aria-pressed="false">◐</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap hero-row">
+        <div class="hero-text">
+          <span id="availability" hidden></span>
+          <h1>Ach Zulfi Zibyan</h1>
+          <strong class="role">Web Developer &amp; Graphic Designer</strong>
+          <p id="kalimat">Saya membantu bisnis, organisasi, dan lembaga pendidikan membangun website dan identitas visual yang sesuai dengan kebutuhan mereka.</p>
+          <div class="actions">
+            <a class="btn" href="#kontak">Hubungi saya</a>
+            <a class="link" id="lihatKarya" href="#desain" hidden>Lihat karya</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img id="foto" src="assets/images/zulfi.webp" alt="Potret Ach Zulfi Zibyan" width="800" height="800" fetchpriority="high">
+          <canvas id="studio" aria-hidden="true"></canvas>
+          <button id="motion" type="button" hidden aria-label="Jeda animasi"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tint" id="tentang" hidden>
+      <div class="wrap split"><h2>Tentang saya</h2><p id="bio"></p></div>
+    </section>
+    <section class="block" id="layanan" hidden>
+      <div class="wrap"><h2>Layanan</h2><div id="services"></div></div>
+    </section>
+
+    <section class="block tint" id="proyek" hidden>
+      <div class="wrap">
+        <h2>Proyek website</h2>
+        <div class="works" id="works"></div>
+        <noscript><p>Aktifkan JavaScript untuk melihat proyek dan galeri desain.</p></noscript>
+      </div>
+    </section>
+
+    <section class="block" id="desain" hidden>
+      <div class="wrap">
+        <h2>Desain grafis</h2>
+        <div id="filters" role="group" aria-label="Kategori desain"></div>
+        <div id="galeri"></div>
+      </div>
+    </section>
+
+    <section class="block tint" id="keahlian">
+      <div class="wrap">
+        <h2>Keahlian &amp; teknologi</h2>
+        <p class="lead">Desain dan kode dikerjakan tangan yang sama, jadi hasil akhirnya sesuai dengan rancangan yang kamu setujui.</p>
+        <dl class="skills" id="skills">
+          <div>
+            <dt>Pengembangan web <span>Full-stack developer lepas sejak 2024</span></dt>
+            <dd><p>Website dan aplikasi web yang dibangun dengan vibe coding, yaitu ngoding bersama AI, dari tampilan depan sampai API dan basis data.</p><p class="tools">Laravel, React, Next.js, TypeScript, Node.js, Tailwind CSS, Firebase, REST API, Git</p></dd>
+          </div>
+          <div>
+            <dt>Desain grafis dan UI <span>Desainer lepas sejak 2022</span></dt>
+            <dd><p>Identitas visual, materi promosi, dan rancangan antarmuka yang siap dibangun.</p><p class="tools">Adobe Photoshop, CorelDRAW, Figma</p></dd>
+          </div>
+          <div>
+            <dt>Video pendek</dt>
+            <dd><p>Video vertikal untuk Reels dan Shorts, baik dengan talent maupun animasi.</p></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="pengalaman" hidden>
+      <div class="wrap split"><h2>Pengalaman kerja</h2><div id="timeline"></div></div>
+    </section>
+
+    <section class="block" id="toko" hidden>
+      <div class="wrap">
+        <h2>Desain siap pakai</h2>
+        <p class="lead">Aset desain yang bisa langsung kamu pakai untuk proyekmu.</p>
+        <ul class="shop" id="shop"></ul>
+      </div>
+    </section>
+
+    <section class="block tint" id="testimoni" hidden>
+      <div class="wrap">
+        <h2>Kata klien</h2>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <section class="block tint" id="faq" hidden>
+      <div class="wrap split"><h2>Pertanyaan umum</h2><div id="questions"></div></div>
+    </section>
+
+    <section class="contact" id="kontak">
+      <div class="wrap contact-row">
+        <div>
+          <h2>Punya proyek? Ceritakan di sini.</h2>
+          <p>Tulis kebutuhanmu secara singkat: apa yang ingin dibuat, untuk siapa, dan kapan dibutuhkan.</p>
+          <ul class="contact-links" id="contactLinks"></ul>
+        </div>
+        <form id="form" novalidate>
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" autocomplete="name" required>
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" rows="5" required></textarea>
+          <button class="btn btn-alt" type="submit" id="send">Kirim</button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+      <footer class="wrap foot">
+        <p class="foot-name">Ach Zulfi Zibyan</p>
+        <div id="social"></div>
+        <a href="#beranda">Kembali ke atas ↑</a>
+        <p>© <span id="year">2026</span></p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="data/konten.js"></script>
+  <script src="data/products.js"></script>
+  <script src="assets/previews/index.js"></script>
+  <script src="data/en.js"></script>
+  <script src="script.js"></script>
+  <script defer src="assets/vendor/interface.js"></script>
+</body>
+</html>
